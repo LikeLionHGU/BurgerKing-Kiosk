@@ -33,6 +33,11 @@ public class KioskController {
                         return false;   // 0 go home
                     }
                     break;
+                case 3:
+                    if (!deleteItem()) { //calls new display of deleteitem
+                        return false;   // 0 home
+                    }
+                    break;
                 default:
                     throw new IllegalArgumentException("Wrong input");
             }
@@ -51,6 +56,23 @@ public class KioskController {
         return true;
     }
 
+    private static boolean deleteItem() {
+        Output.displayDelete(cart);
+        int number = Integer.parseInt(Input.inputDelete()); //which item to delete
+        if (number == 0) {
+            return false;
+        }
+        int confirm = Integer.parseInt(Input.inputDeleteConfirm());
+        if (confirm == 0) {
+            return false;
+        }
+        if (confirm != 1) {
+            throw new IllegalArgumentException("Wrong input.");
+        }
+        cart.remove(number);
+        System.out.println("Deleted");
+        return true;
+    }
 
     // should show output but also have the switch logic,
     public static void KioskMenu() {

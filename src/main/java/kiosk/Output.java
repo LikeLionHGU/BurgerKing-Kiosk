@@ -77,4 +77,16 @@ public class Output {
 
     }
 
+    public static void displayDelete(Cart cart) {
+        System.out.println("===== 삭제하기 =====");
+        System.out.println();
+        System.out.println("현재 장바구니");
+        int number = 1;
+        for (CartItem item : cart.getItems()) {
+            System.out.println(number + ". " + item.getMenu().getName() + " " + item.getQuantity() + "개");
+            number++;
+        }
+        System.out.println();
+
+    }
 }
