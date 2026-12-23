@@ -28,10 +28,27 @@ public class KioskController {
                 case 1:
                     System.out.println("주문이 완료되었습니다.");
                     return true;    // end the program
+                case 2:
+                    if (!changeQuantity()) {
+                        return false;   // 0 go home
+                    }
+                    break;
                 default:
                     throw new IllegalArgumentException("Wrong input");
             }
         }
+    }
+
+    private static boolean changeQuantity() {
+        Output.displayChangeQuantity(cart);
+        int number = Integer.parseInt(Input.inputChange()); //which item to change
+        if (number == 0) {
+            return false;
+        }
+        int quantity = Integer.parseInt(Input.inputQuantity()); //amount
+        cart.changeQuantity(number, quantity); //change from cart
+        System.out.println("Quantity Changed");
+        return true;
     }
 
 

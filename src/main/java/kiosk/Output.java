@@ -64,4 +64,17 @@ public class Output {
         System.out.println("총 가격: " + cart.getTotalPrice() + "원\n");
     }
 
+    public static void displayChangeQuantity(Cart cart) {
+        System.out.println("===== 수량 조절하기 =====");
+        System.out.println();
+        System.out.println("현재 장바구니");
+        int number = 1;
+        for (CartItem item : cart.getItems()) {
+            System.out.println(number + ". " + item.getMenu().getName() + " " + item.getQuantity() + "개");
+            number++;
+        }
+        System.out.println();
+
+    }
+
 }

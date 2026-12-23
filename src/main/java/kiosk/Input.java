@@ -13,5 +13,15 @@ public class  Input {
         return scanner.nextLine();
     }
 
+    public static String inputChange() {
+        System.out.println("수량을 조절할 메뉴 번호를 선택하세요 (0을 선택 시 홈으로): ");
+        return scanner.nextLine();
+    }
+
+    public static String inputQuantity() {
+        System.out.println("변경할 수량을 입력하세요: ");
+        return scanner.nextLine();
+    }
+
 
 }
