@@ -50,4 +50,18 @@ public class Output {
                 "\n");
     }
 
+    public static void displayCart(Cart cart) {
+        System.out.println("===== 장바구니 =====\n");
+        for (CartItem item : cart.getItems()) {
+            System.out.println("- " + item.getMenu().getName() + " " + item.getQuantity() + "개");
+        }
+        System.out.print("\n" +
+                "====================\n" +
+                "1. 주문하기\n" +
+                "2. 수량 조절하기\n" +
+                "3. 삭제하기\n" +
+                "\n");
+        System.out.println("총 가격: " + cart.getTotalPrice() + "원\n");
+    }
+
 }
