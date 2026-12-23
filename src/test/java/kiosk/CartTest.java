@@ -57,7 +57,7 @@ public class CartTest {
         assertEquals(1, cart.getItems().get(0).getQuantity());
 
         cart.changeQuantity(1, 25);
-        assertEquals(37, cart.getItems().get(0).getQuantity());
+        assertEquals(25, cart.getItems().get(0).getQuantity());
 
         cart.changeQuantity(1, 50);
         assertEquals(50, cart.getItems().get(0).getQuantity());
