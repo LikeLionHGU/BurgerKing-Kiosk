@@ -94,7 +94,7 @@ public class KioskController {
                     selectMenu(Drink.values());
                     break;
                 case 4 :
-                    if (runCart()) { //if return is false end program,
+                    if (runCart()) { //if return is true end program,
                         return;
                     }
                     break;
