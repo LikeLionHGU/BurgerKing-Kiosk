@@ -1,6 +1,8 @@
 package kiosk;
 
 public class KioskController {
+    private static final Cart cart = new Cart();
+
     private static void selectMenu(Menu[] menus) { //input when menu is shown
         int choice = Integer.parseInt(Input.inputMenu());
         if (choice == 0) {
@@ -10,6 +12,7 @@ public class KioskController {
             throw new IllegalArgumentException("Wrong input");
         }
         Menu selected = menus[choice - 1];
+        cart.add(selected);
         System.out.println(selected.getName() + " 선택 완료");
     }
 
